@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% if form.instance.pk %}Edit{% else %}New{% endif %} Assignment | Trackademic</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+        body {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            font-family: 'Poppins', sans-serif;
+            color: #fff;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Navbar */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(0, 0, 0, 0.25);
+            backdrop-filter: blur(10px);
+            padding: 10px 30px;
+        }
+
+        .navbar .btn-logout {
+            border-radius: 30px;
+            padding: 5px 15px;
+            font-weight: 600;
+            border: 2px solid #fff;
+            color: #fff;
+            transition: all 0.3s ease;
+        }
+
+        .navbar .btn-logout:hover {
+            background-color: #ffde59;
+            color: #2575fc;
+            transform: translateY(-2px);
+        }
+
+        /* Form Box */
+        .form-box {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(15px);
+            border-radius: 25px;
+            padding: 50px 40px;
+            margin: 120px auto 50px; /* top margin for navbar */
+            max-width: 600px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            animation: fadeIn 0.8s ease-in-out;
+        }
+
+        h2 {
+            font-weight: 700;
+            font-size: 2rem;
+            margin-bottom: 25px;
+            color: #ffde59;
+            text-align: center;
+        }
+
+        .form-control {
+            border-radius: 30px;
+            border: none;
+            padding: 12px 20px;
+            margin-bottom: 15px;
+        }
+
+        .btn-success {
+            background-color: #28a745;
+            border: none;
+            border-radius: 30px;
+            padding: 10px 20px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-success:hover {
+            background-color: #1e7e34;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            border-radius: 30px;
+            padding: 10px 20px;
+            border: 2px solid #fff;
+            color: #fff;
+            background-color: transparent;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin-left: 10px;
+        }
+
+        .btn-secondary:hover {
+            background-color: #ffde59;
+            color: #2575fc;
+            transform: translateY(-2px);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar d-flex justify-content-between align-items-center">
+        <a href="{% url 'assignment_list' %}" class="text-white fw-bold fs-4">Trackademic</a>
+        {% if user.is_authenticated %}
+            <a href="{% url 'logout' %}" class="btn btn-logout">🔒 Logout</a>
+        {% endif %}
+    </nav>
+
+    <!-- Form Box -->
+    <div class="form-box">
+        <h2>{% if form.instance.pk %}Edit{% else %}New{% endif %} Assignment</h2>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-danger mt-2">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+
+        <form method="post" novalidate>
+            {% csrf_token %}
+            {{ form.as_p }}
+            <div class="d-flex justify-content-center mt-3">
+                <button type="submit" class="btn btn-success">Save</button>
+                <a class="btn btn-secondary" href="{% url 'assignment_list' %}">Cancel</a>
+            </div>
+        </form>
+    </div>
+</body>
+</html>
